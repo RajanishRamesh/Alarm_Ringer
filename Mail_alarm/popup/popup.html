@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail Ringer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../assets/icons/icon48.png" alt="Mail Ringer icon" class="brand-icon">
+        <div class="brand-text">
+          <h1 class="brand-title">Mail Ringer</h1>
+          <p class="brand-subtitle">For my girlfriend Sneha &#10084;&#65039;</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="testSoundBtn" type="button" class="btn btn-secondary btn-pill" title="Play a short test ring">
+          <span id="testSoundLabel">Test sound</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="btn btn-icon-circle" title="Toggle appearance" aria-label="Toggle appearance">
+          <svg class="contrast-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18V4a8 8 0 0 1 0 16z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div id="ringingBanner" class="ringing-banner hidden">
+        <div class="ringing-banner-text">
+          <span class="pulse-dot"></span>
+          <span>Incoming mail alert active</span>
+        </div>
+        <button id="stopAllBtn" type="button" class="btn btn-danger-solid btn-pill">Stop ringtone</button>
+      </div>
+
+      <article class="card">
+        <header class="card-header">
+          <h2 class="section-label">CURRENT TAB</h2>
+        </header>
+        <div id="currentTabContent" class="current-tab-row">
+          <p class="muted">Checking active tab...</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="card-header">
+          <h2 class="section-label">MONITORED TABS</h2>
+          <span id="monitoredCount" class="count-badge" role="status">0</span>
+        </header>
+        <ul id="monitoredList" class="monitored-list"></ul>
+        <p id="emptyState" class="empty-state hidden">
+          No tabs monitored yet. Open Gmail and click <strong>Monitor this tab</strong>.
+        </p>
+      </article>
+
+      <article class="card settings-card">
+        <label class="slider-group" for="volumeSlider">
+          <div class="slider-header">
+            <span class="section-label">RING VOLUME</span>
+            <span id="volumeValue" class="volume-value">90%</span>
+          </div>
+          <input id="volumeSlider" type="range" min="0" max="100" value="90" step="1" class="apple-slider">
+        </label>
+
+        <hr class="hairline">
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="section-label">RINGTONE</span>
+            <p id="ringtoneName" class="setting-value">Default (Built-in Phone Ring)</p>
+          </div>
+          <div class="ringtone-actions">
+            <input id="ringtoneFileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" class="hidden">
+            <button id="uploadRingtoneBtn" type="button" class="btn btn-secondary btn-pill">Upload</button>
+            <button id="useDefaultRingtoneBtn" type="button" class="btn btn-secondary btn-pill hidden">Default</button>
+          </div>
+        </div>
+
+        <hr class="hairline">
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-value">Auto-refresh monitored tabs</span>
+            <span id="autoRefreshDesc" class="setting-desc">Reloads allowed tabs every 5 minutes</span>
+          </div>
+          <button id="autoRefreshSwitch" type="button" role="switch" aria-checked="true" aria-label="Auto-refresh monitored tabs" aria-describedby="autoRefreshDesc" class="ios-switch is-on">
+            <span class="ios-switch-thumb"></span>
+          </button>
+        </div>
+
+        <hr class="hairline">
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="section-label">UI COLOR</span>
+            <span class="setting-desc">Accent &amp; glass tint</span>
+          </div>
+          <div id="colorSwatches" class="color-swatches">
+            <button type="button" class="color-dot is-active" data-color="" title="Default Charcoal" style="background: #2C2926;"></button>
+            <button type="button" class="color-dot" data-color="#0A84FF" title="Apple Blue" style="background: #0A84FF;"></button>
+            <button type="button" class="color-dot" data-color="#5856D6" title="Indigo" style="background: #5856D6;"></button>
+            <button type="button" class="color-dot" data-color="#AF52DE" title="Purple" style="background: #AF52DE;"></button>
+            <button type="button" class="color-dot" data-color="#FF2D55" title="Pink" style="background: #FF2D55;"></button>
+            <button type="button" class="color-dot" data-color="#FF9500" title="Orange" style="background: #FF9500;"></button>
+            <button type="button" class="color-dot" data-color="#1B7A37" title="Green" style="background: #1B7A37;"></button>
+            <label class="color-picker-wrap" title="Custom color">
+              <input id="customColorInput" type="color" value="#2C2926" class="color-picker-input">
+              <span class="color-picker-badge">+</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <p id="errorToast" class="error-toast hidden"></p>
+    </main>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
